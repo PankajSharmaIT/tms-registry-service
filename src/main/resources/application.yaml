@@ -1,50 +1,16 @@
-spring:
-  application:
-    name: registryservice
-  jpa:
-    hibernate:
-      ddl-auto: update
-  datasource:
-    hikari:
-      maximum-pool-size: 20
-      minimum-idle: 5
-
 server:
   port: 8761
-  servlet:
-    context-path: /
+
+spring:
+  application:
+    name: REGISTRY-SERVICE
 
 eureka:
-  server:
-    enable-self-preservation: true
-    eviction-interval-timer-in-ms: 60000
-    response-cache-update-interval-ms: 30000
   instance:
     hostname: localhost
-    prefer-ip-address: false
-    lease-renewal-interval-in-seconds: 30
-    lease-expiration-duration-in-seconds: 90
   client:
     register-with-eureka: false
     fetch-registry: false
     service-url:
-      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+      defaultZone: http://localhost:8761/eureka/
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics,prometheus
-  endpoint:
-    health:
-      show-details: when-authorized
-  metrics:
-    export:
-      simple:
-        enabled: true
-
-logging:
-  level:
-    root: INFO
-    org.springframework.cloud: INFO
-    org.springframework.web: INFO
